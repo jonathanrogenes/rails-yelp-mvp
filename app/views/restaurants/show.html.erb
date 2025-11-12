@@ -1,0 +1,27 @@
+<div class="container mt-3 mb-3 shadow-lg p-4 pt-1">
+  <div class="card-category mt-2" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('<%= image_path "#{@restaurant.category.downcase}.jpg" %>')">
+  </div>
+
+  <div class="d-flex position-relative align-items-center mb-3 mt-3 ">
+    <h1><%= @restaurant.name %></h1>
+    <%= link_to "Add a review", new_restaurant_review_path(@restaurant), class: 'position-absolute end-0 btn btn-success shadow-sm border text-white text-decoration-none' %>
+  </div>
+
+  <div class="align-items-center gap-3 mb-3 mt-3">
+    <p class='me-3'><%= "Cuisine: #{@restaurant.category.capitalize}"%></p>
+    <p class='me-3'><%="Address: #{@restaurant.address}"%></p>
+    <p class='me-3'><%="Phone number: #{@restaurant.phone_number}" %></p>
+  </div>
+
+  <h4>Reviews</h4>
+  <% if @restaurant.reviews.length != 0 %>
+    <ul>
+      <% @restaurant.reviews.each do |review| %>
+        <li> <%= "⭐" * review.rating.to_i %> | <%= review.content %></li>
+    <% end %>
+    </ul>
+  <% else  %>
+    <p class='ms-0 ps-0'>There are no reviews</p>
+  <% end %>
+  <%= link_to "Return Home", restaurants_path, class: "btn border shadow-sm text-dark px-3 text-decoration-none bg-light" %>
+</div>
